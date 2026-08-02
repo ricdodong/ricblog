@@ -1,0 +1,190 @@
+---
+import { SEO } from "astro-seo";
+import { ClientRouter } from "astro:transitions";
+import { getCollection } from "astro:content";
+import { Font } from "astro:assets";
+import VerCount from "@components/stalux/common/verCount.astro";
+import GoogleAnalytics from "@components/stalux/analytics/google.astro";
+import BingClarity from "@components/stalux/analytics/clarity.astro";
+import "@styles/base/init.css";
+import Umami from "@components/stalux/analytics/umami.astro";
+import { langToOpenGraphLocale } from "@utils/i18n";
+import { getAuthorData, getHeadData, getPromoteData, getSiteData } from "@utils/config-utils";
+
+const configEntries = await getCollection("config");
+const siteConfig = getSiteData(configEntries);
+const authorConfig = getAuthorData(configEntries);
+const headConfig = getHeadData(configEntries);
+const promoteConfig = getPromoteData(configEntries);
+
+// Twitter 卡片类型定义
+type TwitterCardType = "summary" | "summary_large_image";
+
+// 最小必要 SEO 配置
+interface Props {
+  title: string;
+  description: string;
+  cover?: string;
+  isArticle?: boolean;
+  date?: string;
+  updated?: string;
+  tags?: string[];
+  categories?: string[];
+  author?: string;
+  noindex?: boolean;
+}
+
+const props = Astro.props as Props;
+const effectiveTitle = props.title;
+const effectiveDescription = props.description;
+const isArticle = props.isArticle ?? false;
+
+const canonicalBase = siteConfig.canonical || siteConfig.url;
+const canonicalUrl = canonicalBase
+  ? new URL(Astro.url.pathname, canonicalBase).href
+  : Astro.url.href;
+const faviconPath = siteConfig.favicon || "/favicon.ico";
+// 社交分享图片 / JSON-LD image 必须用绝对 URL
+const baseImgUrl = canonicalBase.replace(/\/$/, "");
+const toAbsolute = (p: string) => !p || p.startsWith("http") ? p : baseImgUrl + (p.startsWith("/") ? p : "/" + p);
+const ogImagePath = toAbsolute(props.cover || authorConfig.avatar || faviconPath);
+const isNotFoundPage =
+  Astro.url.pathname === "/404" || Astro.url.pathname === "/404/";
+const resolvedNoindex = Boolean(siteConfig.noindex) || isNotFoundPage || Boolean(props.noindex);
+const resolvedNofollow = Boolean(siteConfig.nofollow) || isNotFoundPage;
+
+const openGraphConfig: Record<string, unknown> = {
+  basic: {
+    title: effectiveTitle,
+    type: isArticle ? "article" : "website",
+    image: ogImagePath,
+    url: canonicalUrl,
+  },
+  optional: {
+    description: effectiveDescription,
+    locale: langToOpenGraphLocale(siteConfig.lang || "zh-CN"),
+  },
+  image: {
+    url: ogImagePath,
+    alt: effectiveTitle,
+  },
+};
+
+// 文章页：添加 article Open Graph 标签
+if (isArticle) {
+  const article: Record<string, unknown> = {};
+  if (props.date) article.publishedTime = props.date;
+  if (props.updated) article.modifiedTime = props.updated;
+  if (props.author) article.authors = [props.author];
+  if (props.categories?.length) article.section = props.categories[0];
+  if (props.tags?.length) article.tags = props.tags;
+  openGraphConfig.article = article;
+}
+
+const twitterConfig = {
+  card: "summary_large_image" as TwitterCardType,
+  title: effectiveTitle,
+  description: effectiveDescription,
+  image: ogImagePath,
+  imageAlt: effectiveTitle,
+  ...(siteConfig.twitterSite ? { site: siteConfig.twitterSite } : {}),
+};
+
+const extendedLink = [
+  { rel: "icon", href: faviconPath },
+  {
+    rel: "alternate",
+    type: "application/rss+xml",
+    title: siteConfig.title || "RSS Feed",
+    href: "/rss.xml",
+  },
+];
+
+		// 向爬虫暴露 Markdown 替代链接
+		// 支持首页、文章、关于、一言、友链、归档、分类、标签
+		const exportMd = Boolean(promoteConfig?.export_md);
+		const normalizedPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+		const mdRootPaths = ["/about", "/words", "/links", "/archives", "/categories", "/tags", "/posts"];
+		const hasMarkdownVersion =
+			exportMd &&
+			(normalizedPath === "/" ||
+				mdRootPaths.some((p) => normalizedPath === p || normalizedPath.startsWith(p + "/")));
+		if (hasMarkdownVersion) {
+			const mdHref = normalizedPath === "/" ? "/index.md" : normalizedPath + ".md";
+			extendedLink.push({
+				rel: "alternate",
+				type: "text/markdown",
+				title: "Markdown source",
+				href: mdHref,
+			});
+		}
+const extendedMeta = [
+  { name: "viewport", content: "width=device-width, initial-scale=1" },
+  { name: "color-scheme", content: "dark" },
+];
+
+let schema: Record<string, unknown>;
+if (isArticle) {
+  schema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: effectiveTitle,
+    description: effectiveDescription,
+    url: canonicalUrl,
+    image: ogImagePath,
+    datePublished: props.date,
+    dateModified: props.updated || props.date,
+    keywords: props.tags?.join(", "),
+    author: props.author
+      ? {
+          "@type": "Person",
+          name: props.author,
+        }
+      : undefined,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": canonicalUrl,
+    },
+  };
+} else {
+  schema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    url: canonicalUrl,
+    name: effectiveTitle,
+    description: effectiveDescription,
+  };
+}
+const ldJson = JSON.stringify(schema, null, 2).replace(/<\//g, "<\\/");
+---
+
+<head transition:persist-props>
+  <meta charset="utf-8" />
+  <ClientRouter />
+  <SEO
+    title={effectiveTitle}
+    description={effectiveDescription}
+    canonical={canonicalUrl}
+    nofollow={resolvedNofollow}
+    noindex={resolvedNoindex}
+    openGraph={openGraphConfig}
+    twitter={twitterConfig}
+    extend={{
+      link: extendedLink,
+      meta: extendedMeta,
+    }}
+  />
+  <style set:html={`:root{--font-body:"LXGW WenKai Subset","Noto Sans SC","Noto Sans CJK SC",system-ui,-apple-system,sans-serif}`} />
+  <Font cssVariable="--font-code" />
+  {
+    (headConfig?.anyhead) && (
+      <Fragment set:html={headConfig.anyhead} />
+    )
+  }
+  {headConfig?.googleAnalyticsId && <GoogleAnalytics />}
+  {headConfig?.bingClarityId && <BingClarity />}
+  {headConfig?.umami?.id && headConfig?.umami?.url && <Umami />}
+  <script type="application/ld+json" set:html={ldJson} />
+  <VerCount />
+</head>
+

@@ -1,0 +1,14 @@
+---
+import { getCollection } from "astro:content";
+import { getSiteData } from "@utils/config-utils";
+import { createTranslator } from "@utils/i18n";
+import styles from "@styles/components/archives/toArchive.module.css";
+
+const configEntries = await getCollection("config");
+const siteConfig = getSiteData(configEntries);
+const { t } = createTranslator(siteConfig.lang || "zh-CN");
+---
+
+<div id={styles.archs}>
+    <a href="/archives" data-astro-prefetch>{t("archives.viewAll")}</a>
+</div>

@@ -1,0 +1,378 @@
+.archivesContainer {
+    max-width: 1000px;
+    margin: 0 auto; /* 水平居中 */
+    padding: var(--space-xl) var(--space-md);
+}
+
+.timelineContainer {
+    position: relative;
+    --tl-line: var(--radius-sm);
+    --tl-pad: var(--space-xl);
+    padding-left: var(--tl-pad);
+}
+
+.timelineContainer::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--tl-line);
+    height: 100%;
+    background: linear-gradient(to bottom, var(--accent-80p), var(--accent-40p), var(--white-20p));
+    border-radius: var(--border-medium);
+}
+
+.yearSection {
+    margin-bottom: var(--space-2xl);
+    position: relative;
+}
+
+.yearHeader {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.yearTitle {
+    position: relative;
+    --dot: 16px;
+    font-size: 1.8rem;
+    margin: 0;
+    color: var(--accent-90p);
+}
+
+.yearTitle::before {
+    content: "";
+    position: absolute;
+    box-sizing: border-box;
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    background-color: var(--accent-80p);
+    border: 3px solid var(--white-30p);
+    left: calc(var(--tl-line) / 2 - var(--tl-pad) - var(--dot) / 2);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+}
+
+.yearCount {
+    margin-left: 1rem;
+    font-size: 0.9rem;
+    padding: 0.3rem 0.8rem;
+    background-color: var(--accent-20p);
+    border-radius: 1rem;
+    color: var(--white-90p);
+}
+
+.monthSection {
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.noPosts {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--white-70p);
+    font-size: 1.2rem;
+    background-color: var(--black-10p);
+    border-radius: 0.5rem;
+    width: 100%;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* yearSection 子元素通用入场动画 */
+[data-year-header],
+[data-month-section],
+[data-post-item] {
+    animation: fadeInUp 0.53s ease both;
+}
+
+[data-year-header] {
+    animation-duration: 0.38s;
+}
+
+[data-post-item] {
+    animation-name: fadeInLeft;
+    animation-duration: 0.38s;
+}
+
+/* yearSection 内部阶梯延迟（yearHeader + monthSections 同为子元素） */
+[data-year-header]:nth-child(1) {
+    animation-delay: 0s;
+}
+
+[data-month-section]:nth-child(2) {
+    animation-delay: 0.18s;
+}
+[data-month-section]:nth-child(3) {
+    animation-delay: 0.24s;
+}
+[data-month-section]:nth-child(4) {
+    animation-delay: 0.3s;
+}
+[data-month-section]:nth-child(5) {
+    animation-delay: 0.36s;
+}
+[data-month-section]:nth-child(6) {
+    animation-delay: 0.42s;
+}
+[data-month-section]:nth-child(7) {
+    animation-delay: 0.48s;
+}
+[data-month-section]:nth-child(8) {
+    animation-delay: 0.54s;
+}
+[data-month-section]:nth-child(9) {
+    animation-delay: 0.6s;
+}
+[data-month-section]:nth-child(10) {
+    animation-delay: 0.66s;
+}
+[data-month-section]:nth-child(11) {
+    animation-delay: 0.72s;
+}
+[data-month-section]:nth-child(12) {
+    animation-delay: 0.78s;
+}
+
+/* postItem 阶梯延迟 */
+[data-post-item]:nth-child(1) {
+    animation-delay: 0s;
+}
+[data-post-item]:nth-child(2) {
+    animation-delay: 0.045s;
+}
+[data-post-item]:nth-child(3) {
+    animation-delay: 0.09s;
+}
+[data-post-item]:nth-child(4) {
+    animation-delay: 0.135s;
+}
+[data-post-item]:nth-child(5) {
+    animation-delay: 0.18s;
+}
+[data-post-item]:nth-child(6) {
+    animation-delay: 0.225s;
+}
+[data-post-item]:nth-child(7) {
+    animation-delay: 0.27s;
+}
+[data-post-item]:nth-child(8) {
+    animation-delay: 0.315s;
+}
+[data-post-item]:nth-child(9) {
+    animation-delay: 0.36s;
+}
+[data-post-item]:nth-child(10) {
+    animation-delay: 0.405s;
+}
+[data-post-item]:nth-child(n + 11) {
+    animation-delay: 0.45s;
+}
+
+/* 懒加载指示器样式 */
+.lazyloadObserver {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 0;
+    opacity: 0.8;
+    transition: opacity var(--transition-normal) ease;
+}
+
+.lazyloadObserver:hover {
+    opacity: 1;
+}
+
+.loadingSpinner {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+}
+
+.loadingSpinner .dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin: 0 3px;
+    border-radius: 50%;
+    background-color: var(--accent-80p);
+    animation: dotPulse 1.4s infinite ease-in-out both;
+}
+
+.loadingSpinner .dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.loadingSpinner .dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+.loadingSpinner .dot:nth-child(3) {
+    animation-delay: 0s;
+}
+
+@keyframes dotPulse {
+    0%,
+    80%,
+    100% {
+        transform: scale(0.3);
+    }
+    40% {
+        transform: scale(1);
+    }
+}
+
+.loadingText {
+    font-size: 0.9rem;
+    color: var(--white-70p);
+}
+
+/* 文章列表和项目样式（静态 DOM）*/
+.postList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.postItem {
+    --dot: 6px;
+    margin-bottom: 1rem;
+    position: relative;
+    padding: 0.35rem 0;
+    border-bottom: 1px dashed var(--black-3p);
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.postItem::before {
+    content: "";
+    position: absolute;
+    box-sizing: border-box;
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    background-color: var(--white-60p);
+    left: calc(var(--tl-line) / 2 - var(--tl-pad) - var(--dot) / 2);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.postDate {
+    color: var(--white-60p);
+    font-size: 0.85rem;
+    min-width: 90px;
+}
+
+.postLink {
+    text-decoration: none;
+}
+
+.monthTitle {
+    position: relative;
+    --dot: 10px;
+    font-size: 1rem;
+    margin: 0 0 0.25rem 0;
+    color: var(--stalux-muted);
+}
+
+.monthTitle::before {
+    content: "";
+    position: absolute;
+    box-sizing: border-box;
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.6);
+    left: calc(var(--tl-line) / 2 - var(--tl-pad) - var(--dot) / 2);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.monthBlock {
+    margin: 0.5rem 0;
+}
+
+@media (max-width: 768px) {
+    .archivesContainer {
+        padding: 1.5rem 0.5rem 2rem 1.5rem;
+    }
+
+    .pageHeader {
+        margin-bottom: 2rem;
+    }
+
+    .pageHeader .page-title {
+        font-size: 2rem;
+    }
+
+    .pageHeader .page-description {
+        font-size: 1rem;
+    }
+
+    .timelineContainer {
+        --tl-pad: 1.5rem;
+    }
+
+    .yearSection {
+        margin-bottom: 2rem;
+    }
+
+    .yearTitle {
+        --dot: 14px;
+        font-size: 1.6rem;
+    }
+
+    .monthTitle {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .archivesContainer {
+        padding: 1.5rem 0.5rem 2rem 1.2rem;
+    }
+
+    .pageHeader .page-title {
+        font-size: 1.8rem;
+    }
+
+    .timelineContainer {
+        --tl-pad: 1.2rem;
+        --tl-line: 3px;
+    }
+
+    .yearTitle {
+        --dot: 12px;
+        font-size: 1.4rem;
+    }
+
+    .monthTitle {
+        font-size: 1.1rem;
+    }
+}

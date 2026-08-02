@@ -1,0 +1,101 @@
+---
+import Head from "@components/stalux/layout/head.astro";
+import Footer from "@components/stalux/layout/footer.astro";
+import { getCollection } from "astro:content";
+import "@styles/base/init.css";
+import "@styles/shared/stagger.css";
+import { getAuthorData, getPromoteData, getSiteData } from "@utils/config-utils";
+const props = Astro.props as Props;
+
+interface Props {
+  title: string;
+  description: string;
+  cover?: string;
+  isArticle?: boolean;
+  date?: string;
+  updated?: string;
+  tags?: string[];
+  categories?: string[];
+  author?: string;
+  noindex?: boolean;
+  /** Font subset ID for per-route font optimization */
+  fontSubsetId?: string;
+}
+
+const configEntries = await getCollection("config");
+const siteConfig = getSiteData(configEntries);
+const authorConfig = getAuthorData(configEntries);
+const promoteConfig = getPromoteData(configEntries);
+const htmlLang = siteConfig.lang || "zh-CN";
+
+// Resolve font subset CSS URL
+const fontSubsetUrl = props.fontSubsetId
+  ? `/fonts/subset-${props.fontSubsetId}.css`
+  : undefined;
+
+const bgModules = import.meta.glob<{ default: { src: string } }>(
+    "../assets/background/pattern-*.min.svg",
+    { eager: true },
+);
+const bgUrls = Object.values(bgModules)
+    .map((m) => m.default.src)
+    .sort((a, b) => {
+        const na = parseInt(a.match(/pattern-(\d+)/)?.[1] || "0", 10);
+        const nb = parseInt(b.match(/pattern-(\d+)/)?.[1] || "0", 10);
+        return na - nb;
+    });
+const randomIndex = bgUrls.length > 0 ? Math.floor(Math.random() * bgUrls.length) : 0;
+const initialBg = bgUrls[randomIndex] || "";
+const llmPromoteRaw = promoteConfig?.llm_promote ?? "";
+const llmPromote = llmPromoteRaw
+  ?.replace(/\{author\}/g, authorConfig.name)
+  ?.replace(/\{url\}/g, siteConfig.url)
+  ?.replace(/\{title\}/g, siteConfig.title)
+  ?.replace(/\{cc\}/g, "CC-BY-NC-SA-4.0");
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+  <Head
+    title={props.title}
+    description={props.description}
+    cover={props.cover}
+    isArticle={props.isArticle}
+    date={props.date}
+    updated={props.updated}
+    tags={props.tags}
+    categories={props.categories}
+    author={props.author}
+    noindex={props.noindex}
+  />
+  <!-- Per-route font subset (generated at build time) -->
+  <link rel="stylesheet" href="/fonts/common.css" />
+  {fontSubsetUrl && <link rel="stylesheet" href={fontSubsetUrl} />}
+  <script define:vars={{ bgUrls, randomIndex }}>
+    window.__STALUX_BG_URLS__ = bgUrls;
+    window.__STALUX_BG_INDEX__ = randomIndex;
+  </script>
+  <script>
+    import "../scripts/background.ts";
+  </script>
+  <body
+    class="stalux-root dark"
+    data-stalux-bg-layer="a"
+    data-stalux-bg-index={randomIndex}
+  >
+    {llmPromote && <div style="display:none">{llmPromote}</div>}
+    <div
+      class="bg-layer bg-a"
+      style={`background-image: url('${initialBg}'); opacity: 1;`}
+      aria-hidden="true"
+    >
+    </div>
+    <div class="bg-layer bg-b" aria-hidden="true"></div>
+    <main class="stalux-main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style></style>

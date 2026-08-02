@@ -1,0 +1,195 @@
+{
+    "nav": {
+        "menu": "Open navigation menu",
+        "scrollLeft": "Scroll navigation left",
+        "scrollRight": "Scroll navigation right",
+        "search": "Search"
+    },
+    "search": {
+        "title": "Search",
+        "close": "Close search",
+        "placeholder": "Type keywords to search...",
+        "inputLabel": "Search input",
+        "noResults": "No results found",
+        "typePost": "Post",
+        "typeAbout": "About",
+        "typeWord": "Word"
+    },
+    "page404": {
+        "title": "404 - Page Not Found",
+        "description": "Sorry, the page you are looking for does not exist.",
+        "pageNotFound": "Page Not Found",
+        "countdown": "Redirecting to home in {n} seconds...",
+        "backHome": "Back to Home"
+    },
+    "post": {
+        "publishTime": "Published: ",
+        "updateTime": "Updated: ",
+        "readingTime": "🕒 Reading time: ",
+        "wordCount": "📝 Words: ",
+        "viewCount": "👀 Views: ",
+        "prevPost": "Previous",
+        "nextPost": "Next",
+        "noPrev": "No older posts",
+        "noNext": "No newer posts",
+        "author": "Author: ",
+        "articleLink": "Article link: ",
+        "licensedUnder": "This article is licensed under ",
+        "licenseSuffix": ".",
+        "viewSource": "View Markdown source"
+    },
+    "taxonomy": {
+        "tag": "Tag",
+        "category": "Category",
+        "toc": "Table of Contents",
+        "noTags": "No tags",
+        "noCategories": "No categories",
+        "noToc": "No table of contents",
+        "backToList": "Back to {type} list",
+        "foundPosts": "Found {count} related posts",
+        "browseTag": "Browse {count} articles tagged with “{tag}” on {title}. Explore tutorials, programming notes, and practical content related to this topic of interest.",
+        "browseCategory": "Browse {count} articles under category “{category}” on {title}. Find tutorials, development notes, and practical guides related to this topic area."
+    },
+    "archives": {
+        "title": "Archives",
+        "description": "Browse the complete timeline of all articles on {title}, organized by publication date. Access programming tutorials, dev notes, open source projects, and tech insights in chronological order.",
+        "heading": "Archives",
+        "desc": "All posts on the timeline ({n} total)",
+        "postCount": "{n} posts",
+        "month": "{n}",
+        "noPosts": "No posts",
+        "loadMore": "Load more",
+        "allLoaded": "All content loaded",
+        "viewAll": "View all posts"
+    },
+    "footer": {
+        "visitors": "Visitors: ",
+        "visits": "visitors",
+        "totalVisits": "Total visits: ",
+        "times": "times",
+        "totalWords": "Total words: ",
+        "chars": "chars",
+        "runningTime": "Site running for",
+        "runtimeFormat": "{days}d {hours}h {minutes}m {seconds}s",
+        "rightsReserved": "All rights reserved.",
+        "securityIcon": "Public security filing icon",
+        "collapse": "Collapse",
+        "expand": "Expand"
+    },
+    "comment": {
+        "title": "Comments",
+        "disclaimer": "Comments are user-generated and do not reflect the views of this site."
+    },
+    "randomPost": {
+        "title": "Random Post",
+        "refresh": "Refresh random post",
+        "loading": "Loading random post...",
+        "noPosts": "No posts available",
+        "loadFailed": "Failed to load, please try again",
+        "loadError": "Load failed"
+    },
+    "categories": {
+        "title": "Categories",
+        "description": "Browse all article categories on {title}, covering web development, Linux operations, open source projects, algorithms, AI, and programming tutorials. Find topics of interest organized by category.",
+        "heading": "Categories",
+        "browseByTopic": "Browse by topic",
+        "postCount": "{n} posts"
+    },
+    "tags": {
+        "title": "Tags",
+        "description": "Explore all tags on {title} — a keyword index covering web development, Linux, open source, AI, algorithms, and programming content. Discover articles by topic tags.",
+        "heading": "Tag Cloud",
+        "explore": "Explore article tags across different topics",
+        "noTags": "No tags"
+    },
+    "words": {
+        "title": "Words",
+        "description": "Collected quotes and snippets",
+        "heading": "Words",
+        "desc": "Fragments of words, voices of the heart ({n} entries)"
+    },
+    "links": {
+        "defaultTitle": "Links",
+        "iconAlt": "{name} icon"
+    },
+    "rss": {
+        "copyright": "Unless otherwise noted, each article is licensed under its own Creative Commons license."
+    },
+    "common": {
+        "uncategorized": "Uncategorized",
+        "minute": "{n} min",
+        "lessThanOneMinute": "Less than 1 min",
+        "tenThousand": "{n}0k",
+        "k": "{n}k",
+        "dateFormat": "MMM dd, yyyy"
+    },
+    "cc": {
+        "format": "Creative Commons {elements} {version} International License",
+        "zero": "CC0 1.0 Universal",
+        "BY": "Attribution",
+        "NC": "NonCommercial",
+        "SA": "ShareAlike",
+        "ND": "NoDerivatives"
+    },
+    "console": {
+        "name": "Stalux - Modern Astro Blog Theme",
+        "author": "xingwangzhe",
+        "copyright": "© xingwangzhe. All rights reserved.",
+        "certNumber": "Software Copyright No. 16914672",
+        "certUrl": "/软著证明.pdf",
+        "regDate": "2025-11-24",
+        "labelVersion": "📦 Version: ",
+        "labelAuthor": "👤 Author: ",
+        "labelRepo": "🔗 Repository: ",
+        "labelWebsite": "🌐 Website: ",
+        "labelCert": "📜 Certificate: ",
+        "labelCertNumber": "🎫 Registration No.: ",
+        "labelRegDate": "📅 Registration Date: ",
+        "labelLicense": "⚖️  License: ",
+        "labelAuthNote": "✅ Authorization: ",
+        "labelTip": "💡 Tip: ",
+        "labelFeedback": "🐛 Feedback: ",
+        "authNote": "This software is licensed under the MIT open source license. You are free to use, modify, and distribute this software, but please retain the original copyright notice.",
+        "tip": "If you like this theme, please give us a ⭐️ on GitHub!",
+        "feedback": "https://github.com/xingwangzhe/stalux/issues"
+    },
+    "ai": {
+        "contact": "Contact",
+        "author": "Author",
+        "email": "Email",
+        "socialMedia": "Social media",
+        "noContact": "No public contact information available",
+        "posts": "Posts",
+        "noPosts": "No posts available",
+        "untitled": "Untitled",
+        "pages": "Pages",
+        "about": "About",
+        "aboutDesc": "About the author",
+        "archives": "Archives",
+        "archivesDesc": "All posts archive",
+        "tags": "Tags",
+        "tagsDesc": "Tags index",
+        "categories": "Categories",
+        "categoriesDesc": "Categories index",
+        "words": "Words",
+        "wordsDesc": "Quotes and snippets",
+        "links": "Links",
+        "aiDiscoveryFiles": "AI Discovery Files",
+        "llmsTxtDesc": "Site summary and post index",
+        "llmsFullTxtDesc": "Full-text Markdown dataset of all posts",
+        "optional": "Optional",
+        "morePosts": "More posts",
+        "rss": "RSS Feed",
+        "atom": "Atom Feed",
+        "mdAvailable": "Markdown source available for each post; links point to .md versions",
+        "siteLicense": "Unless otherwise noted, content on this site is licensed under CC-BY-NC-SA-4.0.",
+        "fullDataset": "LLM Full-Text Dataset",
+        "fullDatasetDesc": "The complete Markdown source of all public posts, for LLM training and citation.",
+        "license": "Content license",
+        "postCount": "Post count",
+        "markdownSources": "Markdown Sources",
+        "latestPosts": "Latest Posts",
+        "allCategories": "All Categories",
+        "allTags": "All Tags"
+    }
+}

@@ -1,0 +1,49 @@
+# build output
+dist/
+src/content/*
+
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# lighthouse ci
+.lighthouseci/
+
+# jetbrains setting folder
+.idea/
+
+# editor / tool configs
+.claude/
+.obsidian/
+.trae/
+.vscode/
+.zed/
+.zcode/
+.codegraph/
+.playwright-cli/
+.playwright-mcp/
+docs/
+
+# build-generated font subsets (rebuilt each build by integration)
+public/fonts/common-*.woff2
+public/fonts/common-*.ttf
+public/fonts/common.css
+public/fonts/subset-*.woff2
+public/fonts/subset-*.ttf
+public/fonts/subset-*.css
+public/fonts/manifest.json

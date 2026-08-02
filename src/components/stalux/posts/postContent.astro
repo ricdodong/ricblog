@@ -1,0 +1,174 @@
+---
+import { fade } from "astro:transitions";
+import style from "@styles/components/posts/postContent.module.css";
+import "@styles/components/markdown.css";
+import { getCollection } from "astro:content";
+import { createTranslator } from "@utils/i18n";
+import { toMachineDateTime } from "@utils/semantic-time";
+import { getSiteData, getAuthorData, getHeadData, getNavsData, getLinksData, getCommentData, getFooterData, getPromoteData, getTypetextsData, getMediaLinksData } from "@utils/config-utils";
+
+interface Props {
+    title: string;
+    date?: string;
+    updated?: string;
+    readingTime?: string;
+    readingMinutes?: number;
+    wordCount?: number;
+    hasImage?: boolean;
+}
+
+const props = Astro.props as Props;
+const configEntries = await getCollection("config");
+const siteConfig = getSiteData(configEntries);
+const promoteConfig = getPromoteData(configEntries);
+const { t } = createTranslator(siteConfig.lang || "zh-CN");
+const timezone = siteConfig.timezone;
+
+// 仅当开启 export_md 时，才展示“查看 Markdown 原文”按钮，并推导对应 .md 路径
+// /about 等非文章页面固定不显示 Markdown 原文按钮
+const isAboutPage = Astro.url.pathname.startsWith("/about");
+const exportMd = Boolean(promoteConfig?.export_md) && !isAboutPage;
+const mdSourceUrl = exportMd
+    ? Astro.url.pathname.replace(/\/$/, "") + ".md"
+    : "";
+---
+
+<article
+    class={style.articleContent}
+    transition:name="post-content"
+    transition:animate={fade({ duration: "1.2s" })}>
+    <!-- Article Header -->
+    <header class={style.articleHeader}>
+        <h1 class={style.title}>{props.title}</h1>
+        <div class={style.metadata}>
+            {
+                props.date && (
+                    <time class={style.metaItem} datetime={timezone ? toMachineDateTime(props.date, timezone) : props.date}>
+                        {t("post.publishTime")}
+                        {props.date}
+                    </time>
+                )
+            }
+
+            {
+                props.updated && (
+                    <time class={style.metaItem} datetime={timezone ? toMachineDateTime(props.updated, timezone) : props.updated}>
+                        {t("post.updateTime")}
+                        {props.updated}
+                    </time>
+                )
+            }
+        </div>
+        {
+            <div class={style.pageStats}>
+                    {(props.readingTime || props.readingMinutes) && (
+                        <span class={style.readingTime}>
+                            {t("post.readingTime")}{props.readingMinutes && props.readingMinutes > 0
+                                ? (props.readingMinutes < 1
+                                    ? t("common.lessThanOneMinute")
+                                    : t("common.minute", { n: props.readingMinutes }))
+                                : props.readingTime}
+                        </span>
+                    )}
+                    {props.wordCount && props.wordCount > 0 && (
+                        <span class={style.wordCount}>
+                            {t("post.wordCount")}{props.wordCount}
+                        </span>
+                    )}
+                    <span id="vercount_container_page_pv">
+                        {t("post.viewCount")}
+                        <span id="vercount_value_page_pv">Loading...</span>
+                    </span>
+                </div>
+        }
+        {
+            exportMd && (
+                <div class={style.sourceLinkRow}>
+                    <a
+                        class={style.sourceLink}
+                        href={mdSourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        {t("post.viewSource")}
+                    </a>
+                </div>
+            )
+        }
+    </header>
+
+    <!-- Article Body -->
+    <section class={style.body} data-pagefind-body>
+        <slot />
+    </section>
+</article>
+
+{
+    props.hasImage && (
+        <script>
+            import PhotoSwipeLightbox from "photoswipe/lightbox";
+            import PhotoSwipe from "photoswipe";
+
+            // 选择器必须与 @xingwangzhe/satteri-photoswipe HAST 插件生成的 class 一致
+            const GALLERY_SELECTOR = "a.pswp-gallery-item";
+
+            async function enrichPhotoSwipeData() {
+                const container = document.querySelector("[data-pagefind-body]");
+                if (!container) return;
+
+                const links = container.querySelectorAll(GALLERY_SELECTOR);
+                await Promise.all(
+                    [...links].map(async (link) => {
+                        const img = link.querySelector("img");
+                        if (!img) return;
+
+                        const tempImg = new Image();
+                        tempImg.src = img.currentSrc || img.src;
+                        try {
+                            await tempImg.decode();
+                        } catch {
+                            /* 解码失败时跳过尺寸写入 */
+                            return;
+                        }
+                        link.dataset.pswpWidth = String(tempImg.naturalWidth);
+                        link.dataset.pswpHeight = String(tempImg.naturalHeight);
+                    }),
+                );
+            }
+
+            let lightbox = null;
+
+            async function initLightbox() {
+                // 销毁旧实例（View Transition 导航后，旧 DOM 已移除，需安全销毁）
+                if (lightbox) {
+                    try {
+                        lightbox.destroy();
+                    } catch {
+                        /* ignore */
+                    }
+                    lightbox = null;
+                }
+
+                await enrichPhotoSwipeData();
+
+                lightbox = new PhotoSwipeLightbox({
+                    gallery: "[data-pagefind-body]",
+                    children: GALLERY_SELECTOR,
+                    pswpModule: PhotoSwipe,
+                    initialZoomLevel: "fill",
+                });
+                lightbox.init();
+            }
+
+            // 1) View Transition 导航后触发
+            document.addEventListener("astro:page-load", initLightbox);
+
+            // 2) 首屏兜底：避免 astro:page-load 在监听器注册前已触发
+            if (document.readyState !== "loading") {
+                setTimeout(initLightbox, 0);
+            } else {
+                document.addEventListener("DOMContentLoaded", () => setTimeout(initLightbox, 0));
+            }
+        </script>
+    )
+}

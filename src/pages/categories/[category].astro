@@ -1,0 +1,36 @@
+---
+import PostList from "@components/stalux/posts/postList.astro";
+import TagHeader from "@components/stalux/tags/tagHeader.astro";
+import { getCollection, type CollectionEntry } from "astro:content";
+import Stalux from "@layouts/Stalux.astro";
+import { createTranslator } from "@utils/i18n";
+import { buildTaxonomyStaticPaths } from "@utils/taxonomy";
+import Navs from "@components/stalux/layout/navs.astro";
+import { getSiteData, getAuthorData, getHeadData, getNavsData, getLinksData, getCommentData, getFooterData, getPromoteData, getTypetextsData, getMediaLinksData } from "@utils/config-utils";
+const configEntries = await getCollection("config");
+const siteConfig = getSiteData(configEntries);
+const { t } = createTranslator(siteConfig.lang || "zh-CN");
+export async function getStaticPaths() {
+    return buildTaxonomyStaticPaths("categories");
+}
+
+interface Props {
+    category: string;
+    count: number;
+    posts: CollectionEntry<"posts">[];
+    lastUpdateDate: string;
+}
+
+const props = Astro.props as Props;
+---
+
+<Stalux
+    title={t("taxonomy.category") + ": " + props.category + " | " + siteConfig.title}
+    description={t("taxonomy.browseCategory", { title: siteConfig.title, category: props.category, count: props.count })}
+    fontSubsetId={props.posts.length > 0 ? `categories-${encodeURIComponent(props.category)}` : undefined}
+>
+    <div style="height: 3em;"></div>
+    <Navs />
+    <TagHeader type={t("taxonomy.category")} name={props.category} count={props.count} />
+    <PostList posts={props.posts} />
+</Stalux>

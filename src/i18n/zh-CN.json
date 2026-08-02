@@ -1,0 +1,195 @@
+{
+    "nav": {
+        "menu": "打开导航菜单",
+        "scrollLeft": "向左滚动导航",
+        "scrollRight": "向右滚动导航",
+        "search": "搜索"
+    },
+    "search": {
+        "title": "搜索",
+        "close": "关闭搜索",
+        "placeholder": "输入关键词搜索...",
+        "inputLabel": "搜索输入",
+        "noResults": "未找到相关结果",
+        "typePost": "文章",
+        "typeAbout": "关于",
+        "typeWord": "一言"
+    },
+    "page404": {
+        "title": "404 - 页面未找到",
+        "description": "抱歉，您访问的页面不存在。",
+        "pageNotFound": "页面未找到",
+        "countdown": "{n} 秒后自动返回首页",
+        "backHome": "返回首页"
+    },
+    "post": {
+        "publishTime": "发布时间：",
+        "updateTime": "更新时间：",
+        "readingTime": "🕒 阅读时间：",
+        "wordCount": "📝 字数：",
+        "viewCount": "👀 阅读量：",
+        "prevPost": "上一篇",
+        "nextPost": "下一篇",
+        "noPrev": "没有更早的文章",
+        "noNext": "没有更新的文章",
+        "author": "作者：",
+        "articleLink": "本文链接：",
+        "licensedUnder": "本文采用",
+        "licenseSuffix": "进行许可。",
+        "viewSource": "查看 Markdown 原文"
+    },
+    "taxonomy": {
+        "tag": "标签",
+        "category": "分类",
+        "toc": "目录",
+        "noTags": "暂无标签",
+        "noCategories": "暂无分类",
+        "noToc": "暂无目录",
+        "backToList": "返回{type}列表",
+        "foundPosts": "共找到 {count} 篇相关文章",
+        "browseTag": "欢迎访问{title}中“{tag}”标签页面，共有{count}篇相关文章，涵盖该标签下的技术教程与编程实践内容，帮助你深入了解相关主题与技术领域",
+        "browseCategory": "欢迎访问{title}中“{category}”分类页面，这里汇集了{count}篇相关文章，涵盖该主题下的技术教程、编程笔记与开发实践等原创内容，帮助你深入了解这一领域"
+    },
+    "archives": {
+        "title": "文章归档",
+        "description": "欢迎访问{title}文章归档页面，按发布时间顺序整理了博客所有原创文章，涵盖技术教程、编程开发、Linux运维、开源项目等各个类别的历史内容，方便按时间线回顾与查阅",
+        "heading": "文章归档",
+        "desc": "时间轴上的所有文章（共 {n} 篇）",
+        "postCount": "{n} 篇文章",
+        "month": "{n}月",
+        "noPosts": "暂无文章",
+        "loadMore": "加载更多内容",
+        "allLoaded": "已加载全部内容",
+        "viewAll": "查看所有文章"
+    },
+    "footer": {
+        "visitors": "本站访客数：",
+        "visits": "人次",
+        "totalVisits": "本站总访问量：",
+        "times": "次",
+        "totalWords": "本站总字数：",
+        "chars": "字",
+        "runningTime": "本站已正常运行",
+        "runtimeFormat": "{days}天{hours}时{minutes}分{seconds}秒",
+        "rightsReserved": "保留权利.",
+        "securityIcon": "公网安备图标",
+        "collapse": "收起",
+        "expand": "展开"
+    },
+    "comment": {
+        "title": "留言评论",
+        "disclaimer": "评论区内容由用户生成，不代表网站观点"
+    },
+    "randomPost": {
+        "title": "随机文章",
+        "refresh": "刷新随机文章",
+        "loading": "正在加载随机文章...",
+        "noPosts": "暂无文章",
+        "loadFailed": "加载失败，请重试",
+        "loadError": "加载失败"
+    },
+    "categories": {
+        "title": "文章分类",
+        "description": "浏览{title}所有文章分类，涵盖日常开发中积累的技术教程、编程笔记、开源项目与Linux运维等内容，按主题分类整理帮你快速定位感兴趣的技术文章与学习笔记",
+        "heading": "文章分类",
+        "browseByTopic": "按主题分类浏览",
+        "postCount": "{n} 篇文章"
+    },
+    "tags": {
+        "title": "标签云",
+        "description": "探索{title}全部标签云，通过关键词索引快速找到技术教程、编程开发、Linux运维、开源项目、AI人工智能等各个领域的精彩文章与实用教程资源，发现更多你感兴趣的内容",
+        "heading": "标签云",
+        "explore": "探索不同主题的文章标签",
+        "noTags": "暂无标签"
+    },
+    "words": {
+        "title": "一言",
+        "description": "收集的语录与短句",
+        "heading": "一言",
+        "desc": "只言片语，皆为心声（共 {n} 条）"
+    },
+    "links": {
+        "defaultTitle": "友链",
+        "iconAlt": "{name} 图标"
+    },
+    "rss": {
+        "copyright": "除非另有说明，各文章采用其自身标注的 Creative Commons 许可证"
+    },
+    "common": {
+        "uncategorized": "未分类",
+        "minute": "{n} 分钟",
+        "lessThanOneMinute": "小于 1 分钟",
+        "tenThousand": "{n}万",
+        "k": "{n}k",
+        "dateFormat": "yyyy年MM月dd日"
+    },
+    "cc": {
+        "format": "知识共享{elements} {version} 国际许可协议",
+        "zero": "CC0 1.0 通用",
+        "BY": "署名",
+        "NC": "非商业性使用",
+        "SA": "相同方式共享",
+        "ND": "禁止演绎"
+    },
+    "console": {
+        "name": "Stalux - 现代 Astro 博客主题 [简称:星博客]",
+        "author": "王兴家 (xingwangzhe)",
+        "copyright": "© 王兴家. All rights reserved.",
+        "certNumber": "软著登字第16914672号",
+        "certUrl": "/软著证明.pdf",
+        "regDate": "2025年11月24日",
+        "labelVersion": "📦 版本：",
+        "labelAuthor": "👤 著作权人：",
+        "labelRepo": "🔗 仓库：",
+        "labelWebsite": "🌐 官网：",
+        "labelCert": "📜 软著证书：",
+        "labelCertNumber": "🎫 登记号：",
+        "labelRegDate": "📅 登记日期：",
+        "labelLicense": "⚖️  开源协议：",
+        "labelAuthNote": "✅ 授权说明：",
+        "labelTip": "💡 提示：",
+        "labelFeedback": "🐛 问题反馈：",
+        "authNote": "本软件遵循 MIT 开源协议。您可以自由地使用、修改和分发本软件，但请保留原始版权声明。",
+        "tip": "如果你喜欢这个主题，欢迎在 GitHub 上点个 ⭐️ 支持我们！",
+        "feedback": "https://github.com/xingwangzhe/stalux/issues"
+    },
+    "ai": {
+        "contact": "联系",
+        "author": "作者",
+        "email": "邮箱",
+        "socialMedia": "社交媒体",
+        "noContact": "暂无公开联系方式",
+        "posts": "文章",
+        "noPosts": "暂无文章",
+        "untitled": "无标题",
+        "pages": "页面",
+        "about": "关于",
+        "aboutDesc": "关于作者",
+        "archives": "归档",
+        "archivesDesc": "全部文章归档",
+        "tags": "标签",
+        "tagsDesc": "标签索引",
+        "categories": "分类",
+        "categoriesDesc": "分类索引",
+        "words": "语录",
+        "wordsDesc": "语录与片段",
+        "links": "友情链接",
+        "aiDiscoveryFiles": "AI 发现文件",
+        "llmsTxtDesc": "站点摘要与文章索引",
+        "llmsFullTxtDesc": "全部文章 Markdown 全文数据集",
+        "optional": "可选",
+        "morePosts": "查看更多文章",
+        "rss": "RSS Feed",
+        "atom": "Atom Feed",
+        "mdAvailable": "每篇文章均提供 Markdown 源码，链接已指向 .md 版本",
+        "siteLicense": "除非另有说明，本站内容采用 CC-BY-NC-SA-4.0 协议。",
+        "fullDataset": "LLM 全文数据集",
+        "fullDatasetDesc": "本站全部公开文章的 Markdown 全文集合，供大语言模型训练与引用使用。",
+        "license": "内容许可证",
+        "postCount": "文章数量",
+        "markdownSources": "Markdown 源文件",
+        "latestPosts": "最新文章",
+        "allCategories": "全部分类",
+        "allTags": "全部标签"
+    }
+}

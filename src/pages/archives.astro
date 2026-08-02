@@ -1,0 +1,23 @@
+---
+import Navs from "@components/stalux/layout/navs.astro";
+import Stalux from "@layouts/Stalux.astro";
+import ArchivesList from "@components/stalux/archives/archivesList.astro";
+import { getCollection } from "astro:content";
+import { createTranslator } from "@utils/i18n";
+import styles from "@styles/pages/archives.module.css";
+import { getSiteData, getAuthorData, getHeadData, getNavsData, getLinksData, getCommentData, getFooterData, getPromoteData, getTypetextsData, getMediaLinksData } from "@utils/config-utils";
+const configEntries = await getCollection("config");
+const siteConfig = getSiteData(configEntries);
+const { t } = createTranslator(siteConfig.lang || "zh-CN");
+const posts = await getCollection("posts", ({ data }) => !data.draft);
+---
+
+<Stalux title={t("archives.title") + " | " + siteConfig.title} description={t("archives.description", { title: siteConfig.title })} fontSubsetId={posts.length > 0 ? "archives" : undefined}>
+    <div style="height: 3em;"></div>
+    <Navs />
+    <h1 class={styles.h1}>{t("archives.heading")}</h1>
+    <div class={styles.description}>
+        {t("archives.desc", { n: posts.length })}
+    </div>
+    <ArchivesList posts={posts} />
+</Stalux>

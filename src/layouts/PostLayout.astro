@@ -1,0 +1,90 @@
+---
+import PostLeft from "@components/stalux/posts/postLeft.astro";
+import PostContent from "@components/stalux/posts/postContent.astro";
+import PostRight from "@components/stalux/posts/postRight.astro";
+import PostNavigation from "@components/stalux/posts/postNavigation.astro";
+import PostCC from "@components/stalux/posts/postCC.astro";
+import WalineComment from "@components/stalux/posts/WalineComment.astro";
+import { buildWalineProps } from "@utils/waline";
+import PhotoSwipeStyle from "@components/stalux/posts/PhotoSwipeStyle.astro";
+import { getCollection } from "astro:content";
+import "@styles/base/math.css";
+import layoutStyle from "@styles/components/posts/postLayout.module.css";
+
+interface Props {
+    title: string;
+    date?: string;
+    updated?: string;
+    readingTime?: string;
+    readingMinutes?: number;
+    wordCount?: number;
+    tags?: string[];
+    categories?: string[];
+    headings?: Array<{ depth: number; slug: string; text: string }>;
+    author?: string;
+    authorAvatar?: string;
+    prev?: { url: string; title: string };
+    next?: { url: string; title: string };
+    cc?: string;
+    hasImage?: boolean;
+}
+
+const props = Astro.props as Props;
+const tags = props.tags ?? [];
+const categories = props.categories ?? [];
+const headings = props.headings ?? [];
+const author = props.author ?? "Author";
+// 获取 Waline 配置
+const configEntries = await getCollection("config");
+const commentConfig = (configEntries.find(e => e.id === "comment")?.data ?? {}) as Record<string, unknown>;
+const walineSection = commentConfig.waline as Record<string, unknown> | undefined;
+const commentEnabled = (commentConfig.enabled as boolean) ?? false;
+const walineConfig = walineSection && walineSection.serverURL ? {
+    ...walineSection,
+    emoji: walineSection.emoji ?? [
+        "https://unpkg.com/@waline/emojis@1.1.0/bilibili",
+        "https://unpkg.com/@waline/emojis@1.1.0/bmoji",
+    ],
+} : undefined;
+---
+
+{props.hasImage && <PhotoSwipeStyle />}
+
+<div class={layoutStyle.postLayout}>
+    <div class={layoutStyle.container}>
+        <!-- Left Sidebar -->
+        <PostLeft author={author} authorAvatar={props.authorAvatar} />
+
+        <!-- Main Content -->
+        <PostContent
+            title={props.title}
+            date={props.date}
+            updated={props.updated}
+            readingTime={props.readingTime}
+            readingMinutes={props.readingMinutes}
+            wordCount={props.wordCount}
+            hasImage={props.hasImage}
+        >
+            <slot />
+            <PostCC
+                title={props.title}
+                author={author}
+                url={Astro.url.href}
+                cc={props.cc}
+            />
+            <PostNavigation prev={props.prev} next={props.next} />
+            {
+                commentEnabled && walineConfig?.serverURL && (
+                    <WalineComment
+                        {...buildWalineProps(walineConfig)}
+                        path={Astro.url.pathname}
+                        title={props.title}
+                    />
+                )
+            }
+        </PostContent>
+
+        <!-- Right Sidebar -->
+        <PostRight headings={headings} tags={tags} categories={categories} />
+    </div>
+</div>

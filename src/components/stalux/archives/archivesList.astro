@@ -1,0 +1,116 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import { getSiteData } from "@utils/config-utils";
+import { createTranslator } from "@utils/i18n";
+import styles from "@styles/components/archives/archivesList.module.css";
+import { toTimestamp, parseDate, format } from "@utils/dayjs";
+
+interface Props {
+    posts?: CollectionEntry<"posts">[];
+}
+
+const props = Astro.props as Props;
+const posts = props.posts ?? (await getCollection("posts", ({ data }) => !data.draft));
+
+const configEntries = await getCollection("config");
+const siteConfig = getSiteData(configEntries);
+const { t } = createTranslator(siteConfig.lang || "zh-CN");
+const archivesByYearMonth: Record<
+    number,
+    Record<number, CollectionEntry<"posts">[]>
+> = {};
+const yearCounts: Record<number, number> = {};
+
+posts.forEach((post) => {
+    if (!post.data.date) return;
+    const date = parseDate(post.data.date);
+    const year = date.getUTCFullYear();
+    const month = date.getUTCMonth() + 1;
+    if (!archivesByYearMonth[year]) {
+        archivesByYearMonth[year] = {};
+        yearCounts[year] = 0;
+    }
+    if (!archivesByYearMonth[year][month]) {
+        archivesByYearMonth[year][month] = [];
+    }
+    archivesByYearMonth[year][month].push(post);
+    yearCounts[year] += 1;
+});
+
+// 每个 post 只解析一次时间，供排序比较器复用，避免比较器里反复 new Date()
+const tsCache = new Map<CollectionEntry<"posts">, number>(
+    posts.map((p) => [p, toTimestamp(p.data.date || 0)]),
+);
+
+// 对每个月内的文章按 date 字段降序排序（用缓存时间戳做纯数字比较）
+for (const [, months] of Object.entries(archivesByYearMonth)) {
+    for (const month of Object.keys(months).map(Number)) {
+        months[month].sort((a, b) => (tsCache.get(b) ?? 0) - (tsCache.get(a) ?? 0));
+    }
+}
+
+// 按年份降序排序 -
+const sortedYears = Object.keys(archivesByYearMonth)
+    .map(Number)
+    .sort((a: number, b: number) => b - a);
+---
+
+<section class={styles.archivesContainer}>
+    <div class={styles.pageHeader}>
+        <div class={styles.timelineContainer}>
+            {
+                sortedYears.length > 0 ? (
+                    sortedYears.map((year) => (
+                        <div
+                            class={styles.yearSection}
+                            data-year={String(year)}
+                        >
+                            <div class={styles.yearHeader} data-year-header style="opacity:0">
+                                <h2 class={styles.yearTitle}>{year}</h2>
+                                <div class={styles.yearCount}>
+                                    {t("archives.postCount", { n: yearCounts[year] ?? 0 })}
+                                </div>
+                            </div>
+                            {Object.keys(archivesByYearMonth[year])
+                                .map(Number)
+                                .sort((a, b) => b - a)
+                                .map((month) => (
+                                    <div class={styles.monthSection} data-month-section style="opacity:0">
+                                        <h3 class={styles.monthTitle}>
+                                            {t("archives.month", { n: month })}
+                                        </h3>
+                                        <ul class={styles.postList}>
+                                            {archivesByYearMonth[year][
+                                                month
+                                            ].map((post) => (
+                                                <li class={styles.postItem} data-post-item style="opacity:0">
+                                                    <time
+                                                        class={styles.postDate}
+                                                        datetime={post.data.date}
+                                                    >
+                                                        {format(parseDate(post.data.date), 'yyyy-MM-dd')}
+                                                    </time>
+                                                    <a
+                                                        href={`/posts/${post.data.abbrlink}/`}
+                                                        class={styles.postLink}
+                                                        data-astro-prefetch="viewport"
+                                                    >
+                                                        {post.data.title}
+                                                    </a>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                ))}
+                        </div>
+                    ))
+                ) : (
+                    <div class={styles.noPosts}>{t("archives.noPosts")}</div>
+                )
+            }
+        </div>
+
+        <slot name="main" />
+    </div>
+
+</section>
